@@ -58,3 +58,11 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 GitHub Actions ejecutará `.github/workflows/build-all.yml` y publicará todos los instaladores en la pestaña **Releases**.
+
+## Página de inicio, Privacidad y Términos (GitHub Pages)
+
+- **Inicio:** `https://cpm2608.github.io/twofas-suite/` ([docs/index.html](docs/index.html))
+- **Política de Privacidad:** `https://cpm2608.github.io/twofas-suite/privacy.html` ([docs/privacy.html](docs/privacy.html))
+- **Términos de Servicio:** `https://cpm2608.github.io/twofas-suite/terms.html` ([docs/terms.html](docs/terms.html))
+
+Para activarla en GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**.

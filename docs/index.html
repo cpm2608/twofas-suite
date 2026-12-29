@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2FAS Suite — Autenticador 2FA multiplataforma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="logo.svg" alt="2FAS Suite Logo" />
+        <span>2FAS Suite</span>
+      </a>
+      <nav>
+        <a class="active" href="index.html">Inicio</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+        <a href="https://github.com/cpm2608/twofas-suite">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img src="logo.svg" alt="2FAS Suite Logo" />
+      <h1>2FAS Suite</h1>
+      <p>
+        Autenticador 2FA de código abierto con <strong>numeraciones TOTP/HOTP en vivo</strong>
+        para <strong>Android</strong>, <strong>Windows</strong>, <strong>Linux</strong>,
+        <strong>Chrome</strong> y <strong>Firefox</strong>, con sincronización privada mediante tu propio Google Drive.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/cpm2608/twofas-suite/releases/latest">Descargar última versión</a>
+        <a class="btn" href="https://github.com/cpm2608/twofas-suite">Ver código en GitHub</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="feature">
+        <h3>Códigos 2FA en vivo</h3>
+        <p>Visualiza todas tus numeraciones TOTP y HOTP en tiempo real con contador visual y copia con un clic.</p>
+      </div>
+      <div class="feature">
+        <h3>100% local y privado</h3>
+        <p>Sin servidores intermedios, sin telemetría y sin anuncios. Tus secretos solo viven en tus dispositivos y en tu Google Drive privado.</p>
+      </div>
+      <div class="feature">
+        <h3>Compatible con .2fas</h3>
+        <p>Importa y exporta respaldos JSON <code>.2fas</code> (v4), sin cifrar o cifrados con contraseña mediante <code>AES-256-GCM</code>.</p>
+      </div>
+      <div class="feature">
+        <h3>Multiplataforma</h3>
+        <p>Instaladores compilados automáticamente para <code>.apk</code>, <code>.exe</code>, <code>.deb</code>, <code>.rpm</code>, <code>.crx</code> y <code>.xpi</code>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Plataformas disponibles</h2>
+      <ul>
+        <li><strong>Android:</strong> <code>2fas-suite-android.apk</code></li>
+        <li><strong>Windows:</strong> <code>2FAS-Suite.exe</code></li>
+        <li><strong>Linux (Debian / Ubuntu):</strong> <code>2fas-suite_1.0.1_all.deb</code></li>
+        <li><strong>Linux (Fedora / RHEL):</strong> <code>2fas-suite-1.0.1-1.noarch.rpm</code></li>
+        <li><strong>Chrome:</strong> <code>2fas-suite-chrome.crx</code></li>
+        <li><strong>Firefox:</strong> <code>2fas-suite-firefox.xpi</code></li>
+      </ul>
+      <p style="margin-top: 12px;">
+        <strong>Aviso:</strong> 2FAS Suite es una implementación independiente inspirada en
+        <a href="https://github.com/twofas">2FAS</a> y compatible con su formato de respaldo <code>.2fas</code>.
+        No es un producto oficial de 2FAS ni un fork directo de su código fuente.
+      </p>
+    </div>
+
+    <footer>
+      <a href="privacy.html">Política de Privacidad</a> ·
+      <a href="terms.html">Términos de Servicio</a> ·
+      <a href="https://github.com/cpm2608/twofas-suite">Repositorio en GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
