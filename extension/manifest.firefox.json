@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "2FAS Suite — Códigos 2FA en vivo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Muestra todas tus numeraciones 2FA (TOTP/HOTP) en vivo, importa respaldos .2fas y sincroniza con Google Drive.",
   "browser_specific_settings": {
     "gecko": {
@@ -13,7 +13,8 @@
   "host_permissions": [
     "https://www.googleapis.com/*",
     "https://oauth2.googleapis.com/*",
-    "https://accounts.google.com/*"
+    "https://accounts.google.com/*",
+    "https://api.github.com/*"
   ],
   "action": {
     "default_popup": "popup.html",

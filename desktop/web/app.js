@@ -397,6 +397,9 @@
         els.optHideCodes.checked = Boolean(state.settings.hideCodesByDefault);
       }
       els.vaultPathText.textContent = state.vaultPath;
+      if (data.version && els.appVersionText) {
+        els.appVersionText.textContent = `v${data.version}`;
+      }
       const now = new Date();
       els.clockHint.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       renderGroups();
@@ -862,6 +865,31 @@
       await api("/api/settings", { method: "POST", body: { hideCodesByDefault: els.optHideCodes.checked } });
     });
 
+    els.btnCheckUpdate.addEventListener("click", async () => {
+      const box = els.updateStatusBox;
+      box.classList.remove("hidden");
+      box.textContent = "Comprobando última versión en GitHub...";
+      try {
+        const info = await api("/api/check-update");
+        if (info.hasUpdate) {
+          box.textContent = "";
+          const msg = document.createElement("span");
+          msg.textContent = `Nueva versión disponible: v${info.latestVersion} (actual: v${info.currentVersion}). `;
+          const link = document.createElement("a");
+          link.href = info.releaseUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Descargar desde GitHub Releases";
+          link.style.color = "var(--accent)";
+          box.append(msg, link);
+        } else {
+          box.textContent = `✓ Estás en la última versión (v${info.currentVersion}).`;
+        }
+      } catch (err) {
+        box.textContent = err.message;
+      }
+    });
+
     els.btnClearAll.addEventListener("click", async () => {
       if (!confirm("¿Seguro que deseas eliminar TODAS las cuentas y grupos de la bóveda local?")) return;
       try {
@@ -985,6 +1013,9 @@
       "optShowNext",
       "optHideCodes",
       "vaultPathText",
+      "appVersionText",
+      "btnCheckUpdate",
+      "updateStatusBox",
       "btnClearAll",
       "toast",
     ].forEach((id) => {

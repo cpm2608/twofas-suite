@@ -17,6 +17,8 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -27,6 +29,57 @@ from urllib.parse import parse_qs, urlparse
 from twofas_core.google_sync import GoogleDriveSync
 from twofas_core.totp import parse_otpauth_uri
 from twofas_core.vault import Vault
+
+APP_VERSION = "1.0.1"
+GITHUB_REPO = "cpm2608/twofas-suite"
+GITHUB_RELEASES_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
+
+
+def _parse_semver(tag: str) -> tuple[int, ...]:
+    clean = (tag or "").strip().lstrip("vV")
+    parts: list[int] = []
+    for p in clean.split("."):
+        num = ""
+        for ch in p:
+            if ch.isdigit():
+                num += ch
+            else:
+                break
+        parts.append(int(num) if num else 0)
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts[:3])
+
+
+def check_github_update() -> dict[str, Any]:
+    req = urllib.request.Request(
+        GITHUB_RELEASES_API,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": f"2FAS-Suite-Desktop/{APP_VERSION}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    latest_tag = str(data.get("tag_name") or "").strip()
+    has_update = _parse_semver(latest_tag) > _parse_semver(APP_VERSION)
+    assets = [
+        {
+            "name": a.get("name", ""),
+            "url": a.get("browser_download_url", ""),
+            "size": a.get("size", 0),
+        }
+        for a in (data.get("assets") or [])
+    ]
+    return {
+        "currentVersion": APP_VERSION,
+        "latestVersion": latest_tag.lstrip("vV") or APP_VERSION,
+        "latestTag": latest_tag,
+        "hasUpdate": has_update,
+        "releaseUrl": data.get("html_url") or f"https://github.com/{GITHUB_REPO}/releases",
+        "assets": assets,
+        "repo": GITHUB_REPO,
+    }
 
 APP_DIR = Path(__file__).resolve().parent
 WEB_DIR = APP_DIR / "web"
@@ -193,6 +246,8 @@ class TwoFASRequestHandler(BaseHTTPRequestHandler):
                         "vaultPath": str(self.vault.path),
                         "serverTime": time.time(),
                         "platform": sys.platform,
+                        "version": APP_VERSION,
+                        "repo": GITHUB_REPO,
                     },
                 )
                 return
@@ -207,8 +262,16 @@ class TwoFASRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, self.google_sync.public_status())
                 return
 
+            if path == "/api/check-update":
+                try:
+                    info = check_github_update()
+                    self._send_json(HTTPStatus.OK, info)
+                except (urllib.error.URLError, json.JSONDecodeError, OSError) as exc:
+                    self._send_error_json(HTTPStatus.BAD_GATEWAY, f"No se pudo comprobar actualizaciones: {exc}")
+                return
+
             if path == "/api/health":
-                self._send_json(HTTPStatus.OK, {"ok": True})
+                self._send_json(HTTPStatus.OK, {"ok": True, "version": APP_VERSION})
                 return
 
         self._send_error_json(HTTPStatus.NOT_FOUND, "Ruta no encontrada")

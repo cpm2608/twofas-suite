@@ -6,6 +6,22 @@
   const BACKUP_FILENAME = "2fas-desktop-vault.2fas";
   const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
   const B32_ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const APP_VERSION = "1.0.1";
+  const RELEASES_API = "https://api.github.com/repos/cpm2608/twofas-suite/releases/latest";
+
+  function parseSemver(tag) {
+    return (tag || "").replace(/^[vV]/, "").split(".").slice(0, 3).map((n) => parseInt(n, 10) || 0);
+  }
+
+  function isNewerVersion(latest, current) {
+    const a = parseSemver(latest);
+    const b = parseSemver(current);
+    for (let i = 0; i < 3; i++) {
+      if ((a[i] || 0) > (b[i] || 0)) return true;
+      if ((a[i] || 0) < (b[i] || 0)) return false;
+    }
+    return false;
+  }
 
   const $ = (id) => document.getElementById(id);
   let services = [];
@@ -446,5 +462,36 @@
     $("btnGLogin").addEventListener("click", googleLogin);
     $("btnGPull").addEventListener("click", drivePull);
     $("btnGPush").addEventListener("click", drivePush);
+    $("btnCheckUpdate").addEventListener("click", async () => {
+      const st = $("updateStatus");
+      st.textContent = "Comprobando en GitHub...";
+      try {
+        const r = await fetch(RELEASES_API, { headers: { Accept: "application/vnd.github+json" } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        const tag = data.tag_name || "";
+        if (isNewerVersion(tag, APP_VERSION)) {
+          const url = data.html_url || "https://github.com/cpm2608/twofas-suite/releases";
+          st.textContent = "";
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.color = "#ED1C24";
+          link.textContent = `Nueva versión ${tag} disponible — descargar`;
+          link.addEventListener("click", (ev) => {
+            if (isAndroidBridge) {
+              ev.preventDefault();
+              window.AndroidBridge.openSystemBrowser(url);
+            }
+          });
+          st.appendChild(link);
+        } else {
+          st.textContent = `✓ Estás en la última versión (v${APP_VERSION})`;
+        }
+      } catch (err) {
+        st.textContent = `Error: ${err.message}`;
+      }
+    });
   });
 })();
