@@ -1,16 +1,26 @@
-# 2FAS Suite — Android, Windows, Linux, Chrome & Firefox
+<p align="center">
+  <img src="extension/icons/icon.svg" width="96" height="96" alt="2FAS Suite Logo" />
+</p>
+
+<h1 align="center">2FAS Suite</h1>
+
+<p align="center">
+  <strong>Android (.apk) · Windows (.exe) · Linux (.deb / .rpm) · Chrome (.crx) · Firefox (.xpi)</strong>
+</p>
 
 Suite 2FA propia, **100% código abierto**, diseñada para que puedas **ver todas tus numeraciones 2FA en vivo** en todas tus plataformas y sincronizar tu bóveda usando **tu propio proyecto de Google Cloud (Google Drive `appDataFolder`)**.
 
 ## Plataformas incluidas
 
-| Plataforma | Carpeta | Salida de GitHub Actions |
+| Plataforma | Carpeta | Salida en Releases |
 | --- | --- | --- |
-| **Linux (`.deb` / `.rpm`)** | `desktop/` | `2fas-suite_1.0.0_all.deb`, `2fas-suite-1.0.0-1.noarch.rpm` |
+| **Linux (`.deb` / `.rpm`)** | `desktop/` | `2fas-suite_1.0.1_all.deb`, `2fas-suite-1.0.1-1.noarch.rpm` |
 | **Windows (`.exe`)** | `desktop/` | `2FAS-Suite.exe` |
 | **Chrome** | `extension/` | `2fas-suite-chrome.crx` *(opcional: agrega el secreto `CHROME_EXT_PRIVATE_KEY` en GitHub para conservar el mismo ID)* |
 | **Firefox** | `extension/` | `2fas-suite-firefox.xpi` |
 | **Android (`.apk`)** | `android/` | `2fas-suite-android.apk` |
+
+Todas las apps incluyen el botón **Buscar actualizaciones**, que consulta automáticamente la última release de `cpm2608/twofas-suite` en GitHub Releases.
 
 Todas usan el mismo esquema [shared/schema.md](shared/schema.md) (compatible con archivos `.2fas` v4 sin cifrar y cifrados con **PBKDF2-HMAC-SHA256 + AES-256-GCM**).
 
