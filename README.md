@@ -10,6 +10,8 @@
 
 Suite 2FA propia, **100% código abierto**, diseñada para que puedas **ver todas tus numeraciones 2FA en vivo** en todas tus plataformas y sincronizar tu bóveda usando **tu propio proyecto de Google Cloud (Google Drive `appDataFolder`)**.
 
+> **Aviso:** Este proyecto es una **implementación independiente** inspirada en [2FAS](https://github.com/twofas) y compatible con su formato de respaldo `.2fas` (v4). No es un producto oficial de 2FAS ni un fork directo de su código fuente; fue creado desde cero para ofrecer códigos en vivo en escritorio, navegador y Android compartiendo tu propio Google Drive.
+
 ## Plataformas incluidas
 
 | Plataforma | Carpeta | Salida en Releases |
