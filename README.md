@@ -1,0 +1,48 @@
+# 2FAS Suite — Android, Windows, Linux, Chrome & Firefox
+
+Suite 2FA propia, **100% código abierto**, diseñada para que puedas **ver todas tus numeraciones 2FA en vivo** en todas tus plataformas y sincronizar tu bóveda usando **tu propio proyecto de Google Cloud (Google Drive `appDataFolder`)**.
+
+## Plataformas incluidas
+
+| Plataforma | Carpeta | Salida de GitHub Actions |
+| --- | --- | --- |
+| **Linux (`.deb` / `.rpm`)** | `desktop/` | `2fas-suite_1.0.0_all.deb`, `2fas-suite-1.0.0-1.noarch.rpm` |
+| **Windows (`.exe`)** | `desktop/` | `2FAS-Suite.exe` |
+| **Chrome** | `extension/` | `2fas-suite-chrome.crx` *(opcional: agrega el secreto `CHROME_EXT_PRIVATE_KEY` en GitHub para conservar el mismo ID)* |
+| **Firefox** | `extension/` | `2fas-suite-firefox.xpi` |
+| **Android (`.apk`)** | `android/` | `2fas-suite-android.apk` |
+
+Todas usan el mismo esquema [shared/schema.md](shared/schema.md) (compatible con archivos `.2fas` v4 sin cifrar y cifrados con **PBKDF2-HMAC-SHA256 + AES-256-GCM**).
+
+## Inicio de sesión con Google (sin navegador integrado)
+
+- **Desktop (Linux/Windows):** OAuth 2.0 + PKCE (RFC 8252) abriendo el **navegador predeterminado del sistema**.
+- **Android:** `CustomTabsIntent` / `ACTION_VIEW` en el navegador del sistema con callback `com.twofassuite.app://oauth/callback`.
+- **Chrome / Firefox:** `identity.launchWebAuthFlow` nativo del navegador.
+
+### Configuración única en Google Cloud Console
+1. Habilita **Google Drive API**.
+2. Crea credenciales **OAuth 2.0 Client ID** para tus clientes:
+   - Desktop app (Linux/Windows)
+   - Android (con el package `com.twofassuite.app`)
+   - Web / Extension (con la redirect URL de la extensión)
+3. Todos los clientes dentro del **mismo proyecto de Google Cloud** comparten exactamente el mismo `appDataFolder` oculto en Google Drive.
+
+## Cómo subirlo a GitHub y compilar todo automáticamente
+
+```bash
+cd twofas-suite
+git init
+git add .
+git commit -m "Initial commit: 2FAS Suite (Desktop, Extension, Android + CI)"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/twofas-suite.git
+git push -u origin main
+```
+
+Para generar una **Release** con el `.apk`, `.exe`, `.deb`, `.rpm`, `.crx` y `.xpi`:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+GitHub Actions ejecutará `.github/workflows/build-all.yml` y publicará todos los instaladores en la pestaña **Releases**.

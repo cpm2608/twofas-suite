@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=2FAS Suite
+Comment=Autenticador 2FA con numeraciones en vivo y sincronización con Google Drive
+Exec=/usr/bin/2fas-suite
+Terminal=false
+Categories=Security;Utility;
+StartupWMClass=2FAS-Desktop

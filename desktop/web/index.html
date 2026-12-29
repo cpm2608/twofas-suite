@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="session-token" content="__SESSION_TOKEN__" />
+  <title>2FAS Desktop</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>2FAS Desktop</h1>
+            <span id="serviceCount" class="brand-sub">0 cuentas</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btnPrivacy" class="icon-btn" title="Ocultar / mostrar códigos" aria-label="Ocultar o mostrar códigos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <button id="btnGoogle" class="icon-btn" title="Sincronizar con Google Drive" aria-label="Sincronizar con Google Drive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+            </svg>
+          </button>
+          <button id="btnBackup" class="icon-btn" title="Importar / exportar respaldo .2fas" aria-label="Importar o exportar respaldo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+          <button id="btnTheme" class="icon-btn" title="Cambiar tema claro / oscuro" aria-label="Cambiar tema">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <button id="btnSettings" class="icon-btn" title="Ajustes" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          <button id="btnAdd" class="primary-btn" title="Agregar cuenta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Agregar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Buscar servicio, correo o grupo..." autocomplete="off" />
+        </div>
+      </div>
+
+      <nav id="groupsBar" class="groups-bar" aria-label="Grupos"></nav>
+    </header>
+
+    <main id="servicesContainer" class="services-container">
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h2>Tu bóveda está vacía</h2>
+        <p>Agrega una cuenta manualmente, pega un enlace <code>otpauth://</code> o importa tu respaldo <strong>.2fas</strong> desde la app móvil.</p>
+        <div class="empty-actions">
+          <button id="emptyAddBtn" class="primary-btn">Agregar cuenta</button>
+          <button id="emptyImportBtn" class="secondary-btn">Importar .2fas</button>
+        </div>
+      </div>
+      <div id="servicesList" class="services-list"></div>
+    </main>
+
+    <footer class="app-footer">
+      <span>100% local · Sin extensión de navegador</span>
+      <span id="clockHint">Sincronizado</span>
+    </footer>
+  </div>
+
+  <!-- Modal: Google Drive Sync (System Browser OAuth 2.0 + PKCE) -->
+  <div id="googleModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="googleModalTitle">
+    <div class="modal-backdrop" data-close="googleModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="googleModalTitle">Sincronización con Google Drive</h2>
+        <button class="icon-btn" data-close="googleModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-banner">
+          <strong>Nota importante sobre 2FAS Android:</strong>
+          Google aísla estrictamente la carpeta oculta (<code>appDataFolder</code>) por proyecto OAuth.
+          Esta app abre tu <strong>navegador predeterminado</strong> (nunca un navegador integrado) para sincronizar tu bóveda entre <strong>Linux y Windows</strong> con tu cuenta de Google.
+          Para traer tus cuentas existentes desde Android, expórtalas una vez como <code>.2fas</code> desde la app móvil e impórtalas aquí.
+        </div>
+
+        <div id="googleConnectedBox" class="sync-status-box hidden">
+          <div class="sync-status-row">
+            <span class="status-dot ok"></span>
+            <div>
+              <strong id="googleEmailText">Conectado</strong>
+              <div id="googleLastSyncText" class="hint">Sin sincronización reciente</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btnGooglePull" class="primary-btn full-width">Descargar de Drive</button>
+            <button id="btnGooglePush" class="secondary-btn full-width">Subir a Drive</button>
+          </div>
+          <button id="btnGoogleLogout" class="danger-btn full-width">Cerrar sesión de Google</button>
+        </div>
+
+        <div id="googleLoginProgress" class="hint hidden">
+          Esperando confirmación en tu navegador predeterminado…
+        </div>
+        <div id="googleLoginError" class="error-banner hidden"></div>
+
+        <hr class="divider" />
+
+        <form id="googleConfigForm" class="backup-section">
+          <h3>Configuración OAuth 2.0 (App de escritorio)</h3>
+          <div class="field">
+            <label for="googleClientId">Google OAuth Client ID *</label>
+            <input id="googleClientId" type="text" placeholder="123456789-xxxx.apps.googleusercontent.com" />
+          </div>
+          <div class="field">
+            <label for="googleClientSecret">Client Secret (opcional para clientes Desktop)</label>
+            <input id="googleClientSecret" type="password" placeholder="Déjalo vacío para mantener el guardado" />
+          </div>
+          <div class="field">
+            <label for="googleScopeMode">Modo de almacenamiento en Drive</label>
+            <select id="googleScopeMode">
+              <option value="appdata">Privado oculto (appDataFolder — recomendado)</option>
+              <option value="file">Archivo visible (drive.file)</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="secondary-btn full-width">Guardar configuración</button>
+            <button type="button" id="btnGoogleLogin" class="primary-btn full-width">Iniciar sesión en Google</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Service -->
+  <div id="serviceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-backdrop" data-close="serviceModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="serviceModalTitle">Agregar cuenta</h2>
+        <button class="icon-btn" data-close="serviceModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="serviceForm" class="modal-body">
+        <input type="hidden" id="svcId" />
+        <div class="field" id="otpauthRow">
+          <label for="svcOtpauth">Pegar enlace otpauth:// (opcional)</label>
+          <div class="input-with-btn">
+            <input id="svcOtpauth" type="text" placeholder="otpauth://totp/GitHub:usuario@correo.com?secret=..." />
+            <button type="button" id="btnParseUri" class="secondary-btn small-btn">Leer</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="svcName">Servicio *</label>
+            <input id="svcName" type="text" required placeholder="Ej. GitHub, Google, Discord" />
+          </div>
+          <div class="field">
+            <label for="svcAccount">Cuenta / Correo</label>
+            <input id="svcAccount" type="text" placeholder="usuario@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="svcSecret">Clave secreta (Base32) *</label>
+          <input id="svcSecret" type="text" placeholder="JBSWY3DPEHPK3PXP" autocomplete="off" spellcheck="false" />
+          <small id="secretHint" class="hint">Puedes escribirla con o sin espacios.</small>
+        </div>
+
+        <div class="field-grid three">
+          <div class="field">
+            <label for="svcType">Tipo</label>
+            <select id="svcType">
+              <option value="TOTP">TOTP (tiempo)</option>
+              <option value="HOTP">HOTP (contador)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="svcDigits">Dígitos</label>
+            <select id="svcDigits">
+              <option value="6">6 dígitos</option>
+              <option value="7">7 dígitos</option>
+              <option value="8">8 dígitos</option>
+            </select>
+          </div>
+          <div class="field" id="periodField">
+            <label for="svcPeriod">Periodo (s)</label>
+            <input id="svcPeriod" type="number" min="5" max="300" value="30" />
+          </div>
+          <div class="field hidden" id="counterField">
+            <label for="svcCounter">Contador</label>
+            <input id="svcCounter" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="field-grid three">
+          <div class="field">
+            <label for="svcAlgo">Algoritmo</label>
+            <select id="svcAlgo">
+              <option value="SHA1">SHA-1</option>
+              <option value="SHA256">SHA-256</option>
+              <option value="SHA512">SHA-512</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="svcGroup">Grupo</label>
+            <select id="svcGroup">
+              <option value="">Sin grupo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="svcColor">Color</label>
+            <input id="svcColor" type="color" value="#ED1C24" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" data-close="serviceModal">Cancelar</button>
+          <button type="submit" class="primary-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Import / Export .2fas -->
+  <div id="backupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-backdrop" data-close="backupModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="backupModalTitle">Respaldo .2fas</h2>
+        <button class="icon-btn" data-close="backupModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <section class="backup-section">
+          <h3>Importar archivo .2fas o .json</h3>
+          <p class="section-desc">Compatible con respaldos exportados desde 2FAS (sin contraseña y cifrados con AES-256-GCM).</p>
+          <label class="file-drop" for="importFile">
+            <input id="importFile" type="file" accept=".2fas,.json,application/json" />
+            <span id="importFileLabel">Seleccionar archivo .2fas</span>
+          </label>
+          <div id="importPasswordWrap" class="field hidden">
+            <label for="importPassword">Contraseña del respaldo cifrado</label>
+            <input id="importPassword" type="password" placeholder="Introduce tu contraseña de 2FAS" />
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="importReplace" />
+            <span>Reemplazar las cuentas actuales (si no, se combinan)</span>
+          </label>
+          <button id="btnDoImport" class="primary-btn full-width" disabled>Importar cuentas</button>
+        </section>
+
+        <hr class="divider" />
+
+        <section class="backup-section">
+          <h3>Exportar respaldo .2fas</h3>
+          <p class="section-desc">Guarda una copia compatible con la app móvil de 2FAS y con esta app de escritorio.</p>
+          <div class="field">
+            <label for="exportPassword">Contraseña (opcional, recomendada para cifrar)</label>
+            <input id="exportPassword" type="password" placeholder="Déjalo vacío para JSON sin cifrar" />
+          </div>
+          <div class="btn-row">
+            <button id="btnExportTwofas" class="secondary-btn full-width">Descargar .2fas</button>
+            <button id="btnExportUris" class="secondary-btn full-width">Exportar otpauth://</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Group -->
+  <div id="groupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+    <div class="modal-backdrop" data-close="groupModal"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="groupModalTitle">Nuevo grupo</h2>
+        <button class="icon-btn" data-close="groupModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="groupForm" class="modal-body">
+        <div class="field">
+          <label for="groupName">Nombre del grupo</label>
+          <input id="groupName" type="text" required placeholder="Ej. Trabajo, Personal, Finanzas" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" data-close="groupModal">Cancelar</button>
+          <button type="submit" class="primary-btn">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Ajustes</h2>
+        <button class="icon-btn" data-close="settingsModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="checkbox-row">
+          <input type="checkbox" id="optShowNext" checked />
+          <span>Mostrar próximo código cuando falten 6 segundos o menos</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="optHideCodes" />
+          <span>Ocultar códigos por defecto (pasar el cursor o hacer clic para copiar)</span>
+        </label>
+
+        <hr class="divider" />
+
+        <div class="field">
+          <label>Ubicación de la bóveda local</label>
+          <div id="vaultPathText" class="mono-box"></div>
+        </div>
+
+        <hr class="divider" />
+
+        <button id="btnClearAll" class="danger-btn full-width">Eliminar todas las cuentas y grupos</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

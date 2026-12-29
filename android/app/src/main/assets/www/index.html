@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2FAS Suite</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo">2F</div>
+      <div>
+        <h1>2FAS Suite</h1>
+        <span id="count" class="sub">0 cuentas</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnSync" class="btn-icon" title="Sincronizar con Google Drive">☁</button>
+      <button id="btnImport" class="btn-icon" title="Importar / exportar .2fas">⇵</button>
+      <button id="btnAdd" class="btn-primary">+</button>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Buscar cuenta..." autocomplete="off" />
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <!-- Panel Agregar -->
+  <section id="addPanel" class="panel hidden">
+    <div class="panel-hdr">
+      <strong>Agregar cuenta</strong>
+      <button data-close="addPanel" class="btn-icon">×</button>
+    </div>
+    <form id="addForm" class="form">
+      <input id="fName" type="text" placeholder="Servicio (ej. GitHub)" required />
+      <input id="fAccount" type="text" placeholder="Cuenta / correo (opcional)" />
+      <input id="fSecret" type="text" placeholder="Clave secreta Base32" required />
+      <div class="row">
+        <select id="fDigits">
+          <option value="6">6 dígitos</option>
+          <option value="7">7 dígitos</option>
+          <option value="8">8 dígitos</option>
+        </select>
+        <input id="fPeriod" type="number" value="30" min="5" max="300" />
+        <select id="fAlgo">
+          <option value="SHA1">SHA-1</option>
+          <option value="SHA256">SHA-256</option>
+          <option value="SHA512">SHA-512</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary full">Guardar</button>
+    </form>
+  </section>
+
+  <!-- Panel Importar / Exportar -->
+  <section id="backupPanel" class="panel hidden">
+    <div class="panel-hdr">
+      <strong>Respaldo .2fas</strong>
+      <button data-close="backupPanel" class="btn-icon">×</button>
+    </div>
+    <div class="form">
+      <label class="file-btn">
+        <input id="importFile" type="file" accept=".2fas,.json" />
+        <span>Seleccionar archivo .2fas / .json</span>
+      </label>
+      <input id="importPass" type="password" class="hidden" placeholder="Contraseña del respaldo cifrado" />
+      <button id="btnDoImport" class="btn-primary full" disabled>Importar</button>
+      <hr />
+      <input id="exportPass" type="password" placeholder="Contraseña para cifrar (opcional)" />
+      <button id="btnExport" class="btn-secondary full">Descargar respaldo .2fas</button>
+    </div>
+  </section>
+
+  <!-- Panel Google Drive -->
+  <section id="syncPanel" class="panel hidden">
+    <div class="panel-hdr">
+      <strong>Google Drive Sync</strong>
+      <button data-close="syncPanel" class="btn-icon">×</button>
+    </div>
+    <div class="form">
+      <input id="gClientId" type="text" placeholder="Google OAuth Client ID" />
+      <div class="row">
+        <button id="btnGLogin" class="btn-primary full">Conectar con Google</button>
+        <button id="btnGPull" class="btn-secondary full">Descargar</button>
+        <button id="btnGPush" class="btn-secondary full">Subir</button>
+      </div>
+      <small id="gStatus" class="sub">No conectado</small>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
