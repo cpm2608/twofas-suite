@@ -40,25 +40,6 @@ Todas usan el mismo esquema [shared/schema.md](shared/schema.md) (compatible con
    - Web / Extension (con la redirect URL de la extensión)
 3. Todos los clientes dentro del **mismo proyecto de Google Cloud** comparten exactamente el mismo `appDataFolder` oculto en Google Drive.
 
-## Cómo subirlo a GitHub y compilar todo automáticamente
-
-```bash
-cd twofas-suite
-git init
-git add .
-git commit -m "Initial commit: 2FAS Suite (Desktop, Extension, Android + CI)"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/twofas-suite.git
-git push -u origin main
-```
-
-Para generar una **Release** con el `.apk`, `.exe`, `.deb`, `.rpm`, `.crx` y `.xpi`:
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-GitHub Actions ejecutará `.github/workflows/build-all.yml` y publicará todos los instaladores en la pestaña **Releases**.
-
 ## Página de inicio, Privacidad y Términos (GitHub Pages)
 
 - **Inicio:** `https://cpm2608.github.io/twofas-suite/` ([docs/index.html](docs/index.html))
